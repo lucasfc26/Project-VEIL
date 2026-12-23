@@ -1,0 +1,75 @@
+name: Deploy
+
+# Uma tag vX.Y.Z publica as imagens e atualiza a VPS. Preparação em docs/OPERATIONS.md.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  images:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      version: ${{ steps.names.outputs.version }}
+      prefix: ${{ steps.names.outputs.prefix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: names
+        # O registro só aceita minúsculas.
+        run: |
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          echo "prefix=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          for target in server web; do
+            docker build -f infrastructure/docker/Dockerfile --target "$target" -t "$PREFIX-$target:$VERSION" .
+            docker push "$PREFIX-$target:$VERSION"
+          done
+        env:
+          PREFIX: ${{ steps.names.outputs.prefix }}
+          VERSION: ${{ steps.names.outputs.version }}
+
+  vps:
+    needs: images
+    runs-on: ubuntu-latest
+    # Partidas em andamento terminam antes da troca, o que pode levar 45 minutos.
+    timeout-minutes: 60
+    # Configure revisores neste ambiente do GitHub para aprovar cada publicação.
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepara o SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+      - name: Publica
+        run: |
+          cd infrastructure/deployment
+          scp compose.yml deploy.sh backup.sh restore.sh prometheus.yml alerts.yml "$TARGET:$FOLDER/"
+          # O servidor espera as partidas em silêncio; sem isto, a conexão cairia por inatividade.
+          ssh -o ServerAliveInterval=30 "$TARGET" "cd '$FOLDER' && sed -i 's|^IMAGE_PREFIX=.*|IMAGE_PREFIX=$PREFIX|' .env && bash deploy.sh '$VERSION'"
+        env:
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+          FOLDER: ${{ vars.VPS_FOLDER || 'project-veil' }}
+          PREFIX: ${{ needs.images.outputs.prefix }}
+          VERSION: ${{ needs.images.outputs.version }}

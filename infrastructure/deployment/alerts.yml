@@ -1,0 +1,25 @@
+# Aparecem em Alerts, no Prometheus. Para receber aviso fora dele, configure um Alertmanager.
+groups:
+  - name: veil
+    rules:
+      - alert: ServidorForaDoAr
+        expr: up{job="veil"} == 0
+        for: 1m
+      - alert: BancoForaDoAr
+        expr: veil_database_up == 0
+        for: 1m
+      - alert: ErroNaSimulacao
+        # A sala com defeito falha a cada passo; as outras seguem.
+        expr: increase(veil_simulation_errors_total[5m]) > 0
+      - alert: SimulacaoAtrasada
+        # Ticks descartados são tempo de jogo perdido para todas as salas.
+        expr: increase(veil_ticks_dropped_total[5m]) > 0
+        for: 5m
+      - alert: SimulacaoNoLimite
+        expr: histogram_quantile(0.99, rate(veil_tick_duration_seconds_bucket[5m])) > 0.02
+        for: 10m
+      - alert: SalasNoLimite
+        expr: veil_rooms > 0.9 * veil_rooms_max
+        for: 5m
+      - alert: PartidasPerdidas
+        expr: increase(veil_matches_unsaved_total[1h]) > 0

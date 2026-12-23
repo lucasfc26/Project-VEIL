@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # O deploy.yml passa por aqui antes de publicar.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: veil
+          POSTGRES_PASSWORD: veil-ci
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U veil" --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      # Os testes recriam este banco do zero.
+      TEST_DATABASE_URL: postgresql://veil:veil-ci@127.0.0.1:5432/veil_test
+    steps:
+      - uses: actions/checkout@v7
+      # A versão do pnpm vem de `packageManager` no package.json.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # Só confere se as imagens compilam; quem publica é o deploy.yml.
+      - run: docker build -f infrastructure/docker/Dockerfile --target server .
+      - run: docker build -f infrastructure/docker/Dockerfile --target web .

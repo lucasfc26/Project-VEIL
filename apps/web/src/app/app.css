@@ -1,0 +1,163 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--veil-ink);
+  color: var(--veil-light);
+  font: 20px/1.2 'VT323', monospace;
+  scrollbar-color: var(--veil-steel) var(--veil-ink);
+}
+
+.game-canvas {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.game-canvas canvas {
+  image-rendering: pixelated;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 18px;
+  color: #7f8c95;
+}
+
+/* Partida */
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.hud button {
+  pointer-events: auto;
+}
+.hud__room {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  gap: 2px;
+  min-width: 170px;
+}
+.hud__code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--veil-light);
+  cursor: pointer;
+}
+.hud__code strong {
+  font-weight: 400;
+  color: var(--veil-amber);
+  letter-spacing: 1px;
+}
+.hud__location {
+  color: var(--veil-green);
+}
+.hud__roster {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-width: 170px;
+}
+.hud__roster ul {
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+}
+.hud__roster li {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  min-height: 26px;
+}
+.hud__roster .icon {
+  display: block;
+  margin: -3px 0;
+}
+.hud__roster small {
+  margin-left: 8px;
+  color: var(--veil-green);
+}
+.hud__roster .is-offline {
+  color: var(--veil-steel);
+}
+.hud__roster .hud__standing {
+  display: block;
+  margin: -4px 0 2px;
+  color: var(--veil-amber);
+}
+.hud__player {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.hud__player:hover,
+.hud__player:focus-visible,
+.hud__player[aria-expanded='true'] {
+  color: var(--veil-green-bright);
+  outline: none;
+}
+.hud__actions {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+  max-width: 220px;
+  padding: 4px 0 8px;
+}
+.hud__actions .hint {
+  margin: 0;
+}
+.hud__controls {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  padding: 3px 8px;
+  background: rgb(9 14 20 / 62%);
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  list-style: none;
+  font-size: 18px;
+  text-shadow: 0 2px 0 var(--veil-ink);
+}
+.hud__controls kbd {
+  padding: 1px 6px;
+  background: var(--veil-petrol);
+  color: var(--veil-paper);
+  font: inherit;
+}
+.hud__banner {
+  position: absolute;
+  top: 172px;
+  z-index: 1;
+  left: 50%;
+  translate: -50% 0;
+  padding: 8px 16px;
+  background: var(--veil-ink);
+  color: var(--veil-amber);
+}
+.hud__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(9 14 20 / 60%);
+}
+.hud__pause {
+  display: grid;
+  gap: 12px;
+  width: 340px;
+}

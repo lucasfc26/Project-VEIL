@@ -1,0 +1,338 @@
+/* Operação: chegada, tarefas, aparelhos e minigames. */
+.pixels {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.operation-banner {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  gap: 8px;
+  padding: 14px 28px 18px;
+  background: rgb(9 14 20 / 82%);
+  text-align: center;
+  font-size: 24px;
+  color: var(--veil-paper);
+  animation: location 6s steps(24) forwards;
+}
+.operation-banner strong {
+  font: 400 32px/1.1 'Silkscreen', monospace;
+  letter-spacing: -1px;
+  color: var(--veil-green);
+  text-transform: uppercase;
+}
+
+.tasks {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.tasks li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 6px;
+  color: var(--veil-paper);
+}
+.tasks small {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--veil-green);
+}
+.tasks .is-done {
+  color: #7f8c95;
+}
+.tasks .is-done small {
+  color: inherit;
+}
+
+/* Abaixo da barra de fase, para o relógio continuar à vista, e por cima dos demais painéis. */
+.hud__card--device {
+  z-index: 1;
+  align-items: start;
+  padding-top: 158px;
+}
+.device {
+  position: relative;
+  width: min(500px, 100%);
+  box-sizing: border-box;
+}
+.device > p {
+  margin: 0 0 12px;
+}
+.device > .pixels,
+.device .gauge > .pixels {
+  margin: 0 auto 10px;
+}
+/* Ação própria do minigame, na mesma linha do botão de largar. */
+.device__extra {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+}
+.device footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.device footer .hint {
+  margin: 0;
+}
+
+.circuit {
+  display: grid;
+  grid-template-columns: 64px auto 64px;
+  justify-content: center;
+}
+.circuit__board,
+.lights {
+  display: grid;
+  justify-content: center;
+}
+.circuit__port {
+  display: grid;
+}
+.circuit__port span {
+  align-self: center;
+  text-align: center;
+  border-bottom: 8px solid var(--veil-steel);
+}
+.circuit__port .is-good {
+  border-color: var(--veil-green);
+}
+.circuit__board button,
+.lights button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.circuit__board button:hover:not(:disabled),
+.circuit__board button:focus-visible,
+.lights button:hover:not(:disabled),
+.lights button:focus-visible {
+  outline: 2px solid var(--veil-light);
+  outline-offset: -4px;
+}
+.lights {
+  gap: 4px;
+}
+.lights--shutdown {
+  grid-template-columns: repeat(3, auto);
+}
+.device .lights__status {
+  margin: 10px 0;
+  text-align: center;
+  color: var(--veil-paper);
+}
+
+.breakers {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.breaker {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 64px;
+  padding: 4px 0;
+  border: 2px solid transparent;
+  background: none;
+  font: inherit;
+  color: var(--veil-light);
+  cursor: pointer;
+}
+.breaker:hover:not(:disabled),
+.breaker:focus-visible {
+  border-color: var(--veil-light);
+  outline: none;
+}
+.breaker[aria-pressed='true'] {
+  color: var(--veil-green-bright);
+}
+.gauge {
+  text-align: center;
+  color: var(--veil-paper);
+}
+
+.cipher__key,
+.cipher__message {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.cipher__key {
+  grid-template-columns: repeat(4, 1fr);
+}
+.cipher__key li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 2px;
+  background: var(--veil-ink);
+  font-size: 28px;
+  color: var(--veil-paper);
+}
+.device .cipher__shift {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 28px;
+  color: var(--veil-amber);
+}
+.cipher__message {
+  grid-template-columns: repeat(4, 64px);
+  justify-content: center;
+}
+.cipher__message li {
+  display: grid;
+  justify-items: center;
+  border-bottom: 4px solid var(--veil-steel);
+}
+.cipher__message .is-next {
+  border-color: var(--veil-green);
+}
+.cipher__message strong {
+  font-weight: 400;
+  font-size: 32px;
+  color: var(--veil-green-bright);
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.packets {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.packet {
+  display: grid;
+  padding: 10px 0 4px;
+  border: 2px solid var(--veil-steel);
+  border-top-width: 8px;
+  background: var(--veil-ink);
+  font: inherit;
+  color: var(--veil-paper);
+  cursor: pointer;
+}
+.packet strong {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+}
+.packet small {
+  white-space: pre;
+  color: var(--veil-green);
+}
+.packet:hover:not(:disabled),
+.packet:focus-visible {
+  border-color: var(--veil-light);
+  outline: none;
+}
+.packet:disabled {
+  border-color: var(--veil-green);
+  cursor: default;
+}
+
+.device .folder__wanted {
+  display: flex;
+  gap: 14px;
+  padding: 6px 10px;
+  background: var(--veil-ink);
+  color: var(--veil-paper);
+}
+.folder__seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.folder__seal i {
+  width: 12px;
+  height: 12px;
+}
+.folders {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.folder {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  padding: 8px 12px;
+  border: 0;
+  border-top: 6px solid #a87a41;
+  background: #71482b;
+  font: inherit;
+  text-align: left;
+  color: #f3efdf;
+  cursor: pointer;
+}
+.folder .folder__seal {
+  grid-column: 1 / -1;
+}
+.folder:hover:not(:disabled),
+.folder:focus-visible {
+  outline: 2px solid var(--veil-paper);
+}
+
+.ledger {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+.ledger > * {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 4px 12px;
+}
+.ledger--pair > * {
+  grid-template-columns: 1fr 1fr;
+}
+.ledger button {
+  border: 2px solid transparent;
+  background: var(--veil-ink);
+  font: inherit;
+  font-size: 24px;
+  text-align: left;
+  color: var(--veil-paper);
+  cursor: pointer;
+}
+.ledger button:hover:not(:disabled),
+.ledger button:focus-visible {
+  border-color: var(--veil-light);
+  outline: none;
+}
+.ledger button[aria-pressed='true'] {
+  border-color: var(--veil-amber);
+  color: var(--veil-amber);
+}
+
+.dial {
+  display: grid;
+  grid-template-columns: 100px 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dial output {
+  display: grid;
+  justify-items: center;
+  font-size: 28px;
+  color: var(--veil-green-bright);
+}

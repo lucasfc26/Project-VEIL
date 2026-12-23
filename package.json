@@ -1,0 +1,32 @@
+{
+  "name": "project-veil",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/",
+    "check": "turbo run typecheck test build && pnpm lint",
+    "assets:generate": "pnpm --filter @veil/asset-pipeline generate",
+    "assets:preview": "pnpm --filter @veil/asset-pipeline preview",
+    "map:bootstrap": "pnpm --filter @veil/asset-pipeline map:bootstrap",
+    "bots": "pnpm --filter @veil/server bots",
+    "db:up": "docker compose -f infrastructure/docker/compose.dev.yml up -d --wait && pnpm db:migrate",
+    "db:down": "docker compose -f infrastructure/docker/compose.dev.yml stop",
+    "db:migrate": "pnpm --filter @veil/server db:migrate"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.0.0",
+    "turbo": "^2.11.17",
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.77.0"
+  }
+}

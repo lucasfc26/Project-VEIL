@@ -1,0 +1,61 @@
+{
+  "rooms": [
+    {"id": "antennas", "label": "Sala de Antenas", "area": [2, 4, 24, 11]},
+    {"id": "communications", "label": "Centro de Comunicações", "area": [28, 4, 15, 8]}, {"id": "gallery", "label": "Galeria", "area": [28, 15, 15, 3]},
+    {"id": "tunnel", "label": "Túnel de Acesso", "area": [2, 21, 11, 9]}, {"id": "transmission", "label": "Estação de Transmissão", "area": [15, 21, 28, 9]}
+  ],
+  "spawns": [
+    [4.8, 24.4], [6.2, 25.2], [7.6, 24.4], [9.0, 25.2], [6.8, 26.6]
+  ],
+  "wallDetails": [
+    [3, 2, "pipes"], [4, 2, "pipes"], [5, 2, "pipes"], [14, 2, "vent"], [20, 2, "conduit"], [30, 2, "vent"], [40, 2, "conduit"], [29, 13, "pipes"],
+    [30, 13, "pipes"], [38, 13, "vent"], [5, 19, "vent"], [11, 19, "pipes"], [12, 19, "pipes"], [17, 19, "conduit"], [30, 19, "vent"], [41, 19, "pipes"],
+    [42, 19, "pipes"]
+  ],
+  "platforms": [],
+  "decals": [
+    [9, 9, "cable_h"], [10, 9, "cable_h"], [11, 9, "cable_h"], [20, 9, "cable_v"], [20, 10, "cable_v"], [20, 11, "cable_v"], [16, 10, "stain_water"],
+    [5, 10, "stain_water"], [33, 9, "papers"], [38, 16, "drain"], [5, 27, "stain_water"], [9, 23, "drain"], [20, 25, "cable_h"], [21, 25, "cable_h"],
+    [22, 25, "cable_h"], [26, 25, "cable_h"], [27, 25, "cable_h"], [36, 25, "papers"], [4, 24, "arrow_down"]
+  ],
+  "ducts": [],
+  "props": [
+    ["uplink", 28.4, 24.0, {"id": "uplink"}], ["antenna_dish", 4.4, 8.2], ["antenna_dish", 11.6, 8.2], ["relay_mast", 18.6, 6.2], ["relay_mast", 24.0, 5.2],
+    ["oscilloscope", 9.2, 4.9, {"id": "sync-antennas-west"}], ["oscilloscope", 21.4, 4.9, {"id": "sync-antennas-east"}],
+    ["tuner", 3.0, 12.6, {"id": "tuning-antennas"}], ["cable_spool", 14.6, 13.8], ["cable_spool", 2.4, 14.4], ["crate", 16.4, 14.0], ["barrel", 18.4, 14.4],
+    ["beacon", 16.6, 2.5], ["tuner", 29.0, 4.9, {"id": "tuning-communications-west"}], ["tuner", 35.4, 4.9, {"id": "tuning-communications-east"}],
+    ["map_board", 32.2, 3.55, {"id": "relay-map", "label": "Mapa de repetidoras", "document": "relay-map"}],
+    ["radio_station", 38.2, 4.9, {"id": "radio-numbers", "label": "Rádio antigo", "document": "numbers-station"}], ["server_rack", 40.8, 4.6],
+    ["tape_library", 41.6, 8.2, {"id": "sequence-communications"}], ["desk", 30.4, 8.8], ["chair_n", 31.1, 9.5], ["couch", 37.0, 10.6],
+    ["planter", 28.3, 11.6], ["rug", 30.0, 10.0], ["wall_lamp", 34.4, 3.2], ["security_camera", 31.4, 13.85], ["beacon", 40.4, 13.8], ["bench", 28.8, 15.9],
+    ["barrel", 41.9, 17.6], ["crate", 40.4, 17.5], ["ladder", 2.8, 22.6], ["crate_stack", 10.4, 29.4], ["crate", 2.3, 29.5], ["barrel", 9.4, 29.4],
+    ["cable_spool", 2.4, 27.4], ["wall_lamp", 10.6, 20.2], ["oscilloscope", 16.0, 21.8, {"id": "sync-transmission-west"}],
+    ["tape_library", 18.0, 21.8, {"id": "sequence-transmission-west"}], ["server_rack", 22.4, 21.6], ["server_rack", 23.5, 21.6], ["bigscreen", 25.8, 20.55],
+    ["oscilloscope", 31.6, 21.8, {"id": "sync-transmission-east"}], ["tuner", 33.6, 21.9, {"id": "tuning-transmission"}],
+    ["tape_library", 39.4, 21.8, {"id": "sequence-transmission-east"}],
+    ["console", 17.0, 27.6, {"id": "console-station", "label": "Diário da estação", "document": "station-log"}], ["desk", 21.0, 27.4],
+    ["chair_n", 21.7, 28.1], ["server_rack", 33.0, 27.6], ["server_rack", 34.1, 27.6], ["workbench", 36.6, 27.6], ["relay_mast", 41.3, 29.2],
+    ["generator", 24.8, 29.4], ["workbench", 29.0, 29.5], ["beacon", 21.8, 19.8]
+  ],
+  "areas": [],
+  "sounds": [
+    [8, 7, 150, "machine"], [38.5, 5, 120, "radio"], [30, 5, 120, "radio"], [34.5, 26.5, 130, "radio"], [19, 26, 120, "computers"], [26, 28, 130, "machine"],
+    [33, 16, 120, "ventilation"]
+  ],
+  "lights": [
+    [6, 6.6, 150, "#8fa8d8", 0.8, "steady"], [13.2, 6.6, 150, "#8fa8d8", 0.8, "steady"], [19.3, 4.6, 80, "#55b88a", 0.7, "pulse"],
+    [24.6, 4, 80, "#55b88a", 0.7, "pulse"], [3.8, 11.6, 80, "#d7a65b", 0.8, "steady"], [29.8, 4.4, 80, "#d7a65b", 0.8, "steady"],
+    [36.2, 4.4, 80, "#d7a65b", 0.8, "steady"], [41.4, 4.6, 80, "#55b88a", 0.7, "pulse"], [29.2, 23.4, 95, "#55b88a", 1, "pulse"],
+    [27.4, 20.8, 110, "#6fa8d8", 0.8, "steady"], [18.6, 26.8, 110, "#55b88a", 0.7, "steady"], [22.4, 26.8, 110, "#55b88a", 0.7, "steady"],
+    [34.4, 26.8, 100, "#d7a65b", 0.8, "steady"], [38.4, 26.8, 100, "#d7a65b", 0.8, "steady"], [3.5, 21.6, 110, "#bfe0ea", 0.8, "steady"],
+    [6.0, 10.1, 175, "#a9b8dc", 0.62, "steady"], [14.0, 10.1, 175, "#a9b8dc", 0.62, "steady"], [22.0, 10.1, 175, "#a9b8dc", 0.62, "steady"],
+    [14.0, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"], [14.0, 9.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"],
+    [31.8, 8.4, 175, "#f0c27a", 0.7, "steady"], [39.2, 8.4, 175, "#f0c27a", 0.7, "steady"], [35.5, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [35.5, 8.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [31.8, 16.6, 150, "#a9c4dc", 0.6, "flicker"], [39.2, 16.6, 150, "#a9c4dc", 0.6, "flicker"],
+    [35.5, 15.3, 170, "#d94c4c", 0.95, "pulse", "emergency"], [35.5, 16.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"],
+    [4.8, 25.9, 175, "#9fb9d0", 0.55, "steady"], [10.2, 25.9, 175, "#9fb9d0", 0.55, "steady"], [7.5, 21.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [7.5, 25.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [18.5, 25.9, 175, "#a9c4dc", 0.72, "steady"], [25.5, 25.9, 175, "#a9c4dc", 0.72, "steady"],
+    [32.5, 25.9, 175, "#a9c4dc", 0.72, "steady"], [39.5, 25.9, 175, "#a9c4dc", 0.72, "steady"], [29.0, 21.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [29.0, 25.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"]
+  ]
+}

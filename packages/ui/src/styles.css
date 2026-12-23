@@ -1,0 +1,113 @@
+:root {
+  --veil-ink: #090e14;
+  --veil-navy: #101b2a;
+  --veil-petrol: #142c3a;
+  --veil-steel: #46515a;
+  --veil-light: #a6b0b7;
+  --veil-green: #55b88a;
+  --veil-green-bright: #a6ecc4;
+  --veil-red: #d94c4c;
+  --veil-amber: #d7a65b;
+  --veil-paper: #ddd8c3;
+  /** Pixels de tela por pixel de arte nas peças de interface. */
+  --veil-ui-scale: 2;
+  --veil-slice: calc(8px * var(--veil-ui-scale));
+}
+
+.veil-panel {
+  border: var(--veil-slice) solid transparent;
+  border-image: url('/ui/panel.png') 8 fill / var(--veil-slice) stretch;
+  image-rendering: pixelated;
+  padding: 6px 10px 8px;
+  color: var(--veil-light);
+}
+
+.veil-panel__title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--veil-green);
+  text-transform: uppercase;
+}
+
+.veil-button {
+  border: var(--veil-slice) solid transparent;
+  border-image: url('/ui/button-idle.png') 8 fill / var(--veil-slice) stretch;
+  image-rendering: pixelated;
+  background: none;
+  padding: 0 6px;
+  min-height: 48px;
+  font: inherit;
+  line-height: 1;
+  color: var(--veil-paper);
+  text-shadow: 0 2px 0 var(--veil-ink);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.veil-button:hover:not(:disabled),
+.veil-button:focus-visible {
+  border-image-source: url('/ui/button-hover.png');
+  outline: none;
+}
+.veil-button:active:not(:disabled) {
+  border-image-source: url('/ui/button-active.png');
+  padding-top: 4px;
+}
+.veil-button:disabled {
+  border-image-source: url('/ui/button-disabled.png');
+  color: #7f8c95;
+  cursor: default;
+}
+
+.veil-field {
+  display: grid;
+  gap: 4px;
+}
+.veil-field label,
+.veil-picker__label {
+  font-size: 20px;
+  color: var(--veil-light);
+}
+.veil-field input {
+  width: 100%;
+  box-sizing: border-box;
+  border: var(--veil-slice) solid transparent;
+  border-image: url('/ui/field.png') 8 fill / var(--veil-slice) stretch;
+  image-rendering: pixelated;
+  background: none;
+  height: 48px;
+  padding: 0;
+  font: inherit;
+  color: var(--veil-green-bright);
+}
+.veil-field input::placeholder {
+  color: var(--veil-steel);
+}
+.veil-field input:focus-visible {
+  outline: 2px solid var(--veil-green);
+}
+
+.veil-picker {
+  display: grid;
+  grid-template-columns: 1fr 32px 116px 32px;
+  align-items: center;
+}
+.veil-picker output {
+  text-align: center;
+  color: var(--veil-paper);
+}
+.veil-picker button {
+  height: 28px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--veil-green);
+  cursor: pointer;
+}
+.veil-picker button:hover,
+.veil-picker button:focus-visible {
+  color: var(--veil-ink);
+  background: var(--veil-green);
+  outline: none;
+}

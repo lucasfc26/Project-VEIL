@@ -1,0 +1,95 @@
+import type { Appearance, CosmeticSlot, VolumeChannel } from '@veil/game-config';
+import type { ClientError } from '../state/session.store';
+
+/** Todo texto visível fica aqui, para permitir tradução futura. */
+export const strings = {
+  tagline: 'Sob o véu, ninguém é quem diz ser.',
+  name: 'Codinome',
+  namePlaceholder: 'como a célula te conhece',
+  createRoom: 'Criar sala',
+  joinRoom: 'Entrar',
+  joinWithCode: 'Entrar com código',
+  roomCode: 'Código da sala',
+  cancel: 'Cancelar',
+  connecting: 'Conectando…',
+  character: 'Personagem',
+  randomize: 'Sortear visual',
+  turn: 'Girar',
+  neutrality: 'A aparência nunca revela a facção.',
+  room: 'Sala',
+  copy: 'Copiar código',
+  copied: 'Copiado!',
+  players: 'Célula',
+  you: 'você',
+  offline: 'reconectando',
+  reconnecting: 'Conexão perdida. Reconectando…',
+  settings: 'Configurações',
+  volume: 'Volume',
+  reduceFlashing: 'Reduzir clarões',
+  fullscreen: 'Tela cheia',
+  windowed: 'Sair da tela cheia',
+  paused: 'Menu',
+  resume: 'Continuar',
+  leave: 'Sair da sala',
+  controls: [
+    ['WASD', 'andar'],
+    ['Shift', 'correr'],
+    ['E', 'usar'],
+    ['Q', 'emotes'],
+    ['Tab', 'histórico'],
+    ['I', 'identidade (segure)'],
+    ['Esc', 'menu'],
+  ],
+} as const;
+
+export const volumeNames: Record<VolumeChannel, string> = { master: 'Geral', music: 'Música', sfx: 'Efeitos', ui: 'Interface' };
+
+export const errorText: Record<ClientError, string> = {
+  INVALID_PAYLOAD: 'Verifique o codinome (2 a 16 caracteres) e o código da sala.',
+  RATE_LIMITED: 'Muitas tentativas. Aguarde alguns segundos.',
+  ROOM_NOT_FOUND: 'Nenhuma sala com esse código.',
+  ROOM_FULL: 'A sala já está cheia.',
+  NAME_TAKEN: 'Já existe alguém com esse codinome na sala.',
+  SESSION_EXPIRED: 'Sua vaga na sala expirou.',
+  ALREADY_IN_ROOM: 'Você já está em uma sala.',
+  SERVER_FULL: 'O servidor atingiu o limite de salas. Tente mais tarde.',
+  MATCH_IN_PROGRESS: 'A partida dessa sala já começou.',
+  UNREACHABLE: 'Não foi possível conectar ao servidor.',
+  SIGN_IN_REQUIRED: 'Sua sessão terminou. Entre de novo na conta, ou jogue como visitante.',
+  ACCOUNT_UNAVAILABLE: 'O servidor não conseguiu acessar sua conta. Tente de novo em instantes.',
+  ITEM_LOCKED: 'Sua aparência usa um item que ainda não foi conquistado.',
+  NAME_NOT_ALLOWED: 'Escolha outro codinome.',
+  SESSION_REPLACED: 'Esta partida foi aberta em outra aba.',
+  SERVER_RESTARTING: 'O servidor vai reiniciar para uma atualização. Tente de novo em alguns minutos.',
+  SERVER_RESTARTED: 'O servidor foi atualizado e a sala terminou. Abra outra para continuar.',
+  OUTDATED: 'Há uma versão nova do jogo. Recarregue a página para continuar.',
+  IDLE: 'Você ficou parado na sala de espera e a vaga foi liberada.',
+};
+
+export const slotLabels: Record<CosmeticSlot, string> = {
+  skin: 'Pele',
+  hair: 'Cabelo',
+  hairColor: 'Cor do cabelo',
+  top: 'Roupa',
+  topColor: 'Cor da roupa',
+  pantsColor: 'Calça',
+  shoesColor: 'Botas',
+  headgear: 'Cabeça',
+  face: 'Máscara',
+  backpack: 'Mochila',
+  accessory: 'Acessório',
+};
+
+export const optionLabels: { [Slot in CosmeticSlot]: Record<Appearance[Slot], string> } = {
+  skin: { porcelain: 'Porcelana', sand: 'Areia', honey: 'Mel', umber: 'Terra', espresso: 'Café' },
+  hair: { none: 'Raspado', short: 'Curto', long: 'Longo', mohawk: 'Moicano', bun: 'Coque', curly: 'Cacheado', ponytail: 'Rabo' },
+  hairColor: { black: 'Preto', brown: 'Castanho', copper: 'Cobre', blond: 'Loiro', ash: 'Cinza', teal: 'Turquesa' },
+  top: { jacket: 'Jaqueta', hoodie: 'Moletom', coat: 'Sobretudo', vest: 'Colete', poncho: 'Poncho', overalls: 'Macacão' },
+  topColor: { petrol: 'Petróleo', olive: 'Oliva', sand: 'Areia', slate: 'Ardósia', plum: 'Ameixa', rust: 'Ferrugem' },
+  pantsColor: { charcoal: 'Carvão', navy: 'Marinho', khaki: 'Cáqui', moss: 'Musgo' },
+  shoesColor: { black: 'Pretas', brown: 'Marrons', grey: 'Cinzas' },
+  headgear: { none: 'Nada', beanie: 'Gorro', cap: 'Boné', goggles: 'Óculos', headset: 'Fones', beret: 'Boina', fedora: 'Chapéu' },
+  face: { none: 'Nenhuma', bandana: 'Bandana', respirator: 'Respirador', visor: 'Visor' },
+  backpack: { none: 'Nenhuma', rucksack: 'Lona', radio: 'Rádio', satchel: 'Bolsa' },
+  accessory: { none: 'Nenhum', scarf: 'Cachecol', armband: 'Braçadeira', toolbelt: 'Cinto', medal: 'Medalha' },
+};

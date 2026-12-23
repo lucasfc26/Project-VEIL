@@ -1,0 +1,63 @@
+{
+  "rooms": [
+    {"id": "armory", "label": "Arsenal", "area": [2, 4, 12, 9]}, {"id": "command", "label": "Centro de Controle", "area": [16, 4, 15, 11]},
+    {"id": "surveillance", "label": "Sala de Vigilância", "area": [33, 4, 12, 8]}, {"id": "corridor", "label": "Corredor Blindado", "area": [2, 18, 43, 3]},
+    {"id": "generators", "label": "Casa de Geradores", "area": [2, 24, 15, 6]}, {"id": "dock", "label": "Doca de Carga", "area": [19, 24, 26, 6]}
+  ],
+  "spawns": [
+    [43.2, 27.4], [42.0, 28.2], [40.8, 27.6], [43.6, 28.8], [39.8, 28.6]
+  ],
+  "wallDetails": [
+    [4, 2, "vent"], [17, 2, "conduit"], [29, 2, "conduit"], [33, 2, "vent"], [43, 2, "conduit"], [4, 16, "pipes"], [5, 16, "pipes"], [16, 16, "vent"],
+    [26, 16, "pipes"], [27, 16, "pipes"], [28, 16, "pipes"], [42, 16, "vent"], [3, 22, "pipes"], [4, 22, "pipes"], [14, 22, "conduit"], [30, 22, "vent"],
+    [33, 22, "conduit"]
+  ],
+  "platforms": [],
+  "decals": [
+    [5, 11, "stain_oil"], [12, 7, "papers"], [20, 12, "papers"], [28, 13, "stain_water"], [37, 8, "papers"], [5, 19, "stain_oil"], [27, 19, "drain"],
+    [9, 25, "stain_oil"], [24, 27, "stain_oil"], [41, 29, "arrow_down"], [7, 13, "hazard_top"], [8, 13, "hazard_top"], [22, 17, "hazard_bottom"],
+    [23, 17, "hazard_bottom"], [38, 12, "hazard_top"], [39, 12, "hazard_top"]
+  ],
+  "ducts": [],
+  "props": [
+    ["uplink", 22.2, 10.6, {"id": "uplink"}], ["weapon_rack", 2.4, 4.6], ["weapon_rack", 5.4, 4.6], ["armor_stand", 8.6, 4.8], ["armor_stand", 10.0, 4.8],
+    ["ammo_crate", 2.4, 8.8], ["ammo_crate", 2.4, 10.2], ["ammo_crate", 4.4, 9.4], ["breaker_box", 11.8, 3.55, {"id": "breakers-armory"}],
+    ["shutdown_console", 10.6, 11.8, {"id": "shutdown-armory"}], ["target_board", 2.2, 12.4], ["directory_banner", 7.6, 3.6], ["monitor_wall", 21.6, 3.55],
+    ["shutdown_console", 17.0, 5.6, {"id": "shutdown-command-west"}], ["shutdown_console", 28.4, 5.6, {"id": "shutdown-command-east"}],
+    ["control_desk", 22.6, 6.2, {"id": "panel-command"}],
+    ["console", 17.0, 10.4, {"id": "console-command-west", "label": "Ordem do dia", "document": "command-orders"}],
+    ["console", 27.8, 10.4, {"id": "console-command-east", "label": "Escala de patrulha", "document": "patrol-roster"}], ["directory_banner", 19.6, 3.6],
+    ["directory_banner", 26.6, 3.6], ["locker", 16.2, 14.6], ["locker", 17.2, 14.6], ["planter", 29.8, 14.6],
+    ["camera_station", 33.8, 5.2, {"id": "camera-station", "label": "Central de câmeras", "views": "armory,command,generators,dock"}],
+    ["control_desk", 38.0, 5.2, {"id": "panel-surveillance"}], ["shutdown_console", 42.6, 5.8, {"id": "shutdown-surveillance"}],
+    ["directory_screen", 40.0, 3.5], ["desk", 34.4, 10.4], ["chair_n", 35.1, 11.1], ["security_camera", 36.6, 2.85], ["barricade", 11.0, 19.6],
+    ["barricade", 30.0, 20.6], ["breaker_box", 18.2, 17.55, {"id": "breakers-corridor"}], ["beacon", 12.6, 16.8], ["beacon", 29.4, 16.8],
+    ["security_camera", 33.6, 16.85], ["ammo_crate", 43.0, 20.5], ["generator", 2.6, 26.0], ["generator", 2.6, 29.4], ["generator", 6.8, 29.4],
+    ["breaker_box", 12.2, 23.55, {"id": "breakers-generators"}], ["control_desk", 14.6, 29.2, {"id": "panel-generators"}], ["barrel", 12.0, 29.4],
+    ["barrel", 13.0, 29.0], ["beacon", 5.8, 22.9], ["missile_rack", 28.4, 25.9], ["missile_rack", 32.0, 25.9], ["missile_rack", 28.4, 29.4],
+    ["crate_stack", 33.4, 29.4], ["crate", 36.0, 29.5], ["ladder", 42.6, 25.6], ["cable_spool", 20.0, 29.4],
+    ["breaker_box", 21.4, 23.55, {"id": "breakers-dock"}], ["barricade", 36.8, 27.0], ["directory_banner", 36.6, 23.6], ["security_camera", 23.6, 22.85]
+  ],
+  "areas": [],
+  "sounds": [
+    [5, 27, 180, "machine"], [19, 6, 120, "computers"], [29, 6, 120, "computers"], [36, 6, 120, "computers"], [24, 19, 140, "ventilation"]
+  ],
+  "lights": [
+    [24, 4, 140, "#d94c4c", 0.55, "pulse"], [18, 5, 80, "#d94c4c", 0.7, "pulse"], [29.4, 5, 80, "#d94c4c", 0.7, "pulse"],
+    [23.4, 5.6, 80, "#d7a65b", 0.8, "steady"], [23, 9.8, 95, "#55b88a", 1, "pulse"], [36, 4.2, 100, "#6fa8d8", 0.8, "steady"],
+    [41.4, 3.6, 90, "#d94c4c", 0.7, "steady"], [4, 4.6, 90, "#c5cfd6", 0.8, "steady"], [9.8, 4.8, 80, "#d8d4b0", 0.7, "steady"],
+    [4, 25.6, 90, "#f0c27a", 0.8, "steady"], [8, 29, 90, "#f0c27a", 0.7, "steady"], [43.4, 24.6, 110, "#bfe0ea", 0.8, "steady"],
+    [5.0, 8.9, 175, "#d8d4b0", 0.72, "steady"], [11.0, 8.9, 175, "#d8d4b0", 0.72, "steady"], [8.0, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [8.0, 8.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [19.8, 10.1, 175, "#c5cfd6", 0.62, "steady"], [27.2, 10.1, 175, "#c5cfd6", 0.62, "steady"],
+    [23.5, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"], [23.5, 9.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"],
+    [36.0, 8.4, 175, "#a9c4dc", 0.72, "steady"], [42.0, 8.4, 175, "#a9c4dc", 0.72, "steady"], [39.0, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [39.0, 8.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [5.6, 19.6, 150, "#a9c4dc", 0.6, "steady"], [12.8, 19.6, 150, "#a9c4dc", 0.6, "steady"],
+    [19.9, 19.6, 150, "#a9c4dc", 0.6, "steady"], [27.1, 19.6, 150, "#a9c4dc", 0.6, "steady"], [34.2, 19.6, 150, "#a9c4dc", 0.6, "steady"],
+    [41.4, 19.6, 150, "#a9c4dc", 0.6, "steady"], [23.5, 18.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [23.5, 19.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [5.8, 27.3, 175, "#d8c8a8", 0.6, "steady"], [13.2, 27.3, 175, "#d8c8a8", 0.6, "steady"],
+    [9.5, 24.3, 170, "#d94c4c", 0.95, "pulse", "emergency"], [9.5, 27.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"],
+    [22.2, 27.3, 175, "#c5cfd6", 0.62, "steady"], [28.8, 27.3, 175, "#c5cfd6", 0.62, "steady"], [35.2, 27.3, 175, "#c5cfd6", 0.62, "steady"],
+    [41.8, 27.3, 175, "#c5cfd6", 0.62, "steady"], [32.0, 24.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [32.0, 27.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"]
+  ]
+}

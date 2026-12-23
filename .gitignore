@@ -1,0 +1,16 @@
+node_modules/
+dist/
+# cliente do banco, gerado por `prisma generate`
+apps/server/src/generated/
+.turbo/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+.DS_Store
+# folhas de contato geradas por `pnpm assets:preview`
+tools/asset-pipeline/preview/
+# cópias do banco, quando o Compose de produção roda daqui
+backups/

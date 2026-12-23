@@ -1,0 +1,61 @@
+{
+  "rooms": [
+    {"id": "laboratory", "label": "Laboratório", "area": [2, 4, 17, 8]}, {"id": "security", "label": "Sala de Segurança", "area": [21, 4, 9, 8]},
+    {"id": "office", "label": "Escritório Administrativo", "area": [32, 4, 11, 8]}, {"id": "corridor", "label": "Corredor", "area": [2, 15, 41, 3]},
+    {"id": "archive", "label": "Arquivo", "area": [2, 21, 22, 7]}, {"id": "reception", "label": "Recepção de Amostras", "area": [26, 21, 17, 7]}
+  ],
+  "spawns": [
+    [41.2, 24.4], [39.8, 25.2], [38.4, 24.6], [36.8, 25.2], [35.2, 24.6]
+  ],
+  "wallDetails": [
+    [9, 2, "vent"], [17, 2, "conduit"], [33, 2, "vent"], [42, 2, "conduit"], [3, 13, "vent"], [16, 13, "pipes"], [17, 13, "pipes"], [18, 13, "pipes"],
+    [31, 13, "conduit"], [41, 13, "vent"], [5, 19, "conduit"], [15, 19, "vent"], [29, 19, "pipes"], [30, 19, "pipes"], [42, 19, "vent"]
+  ],
+  "platforms": [],
+  "decals": [
+    [8, 10, "stain_water"], [6, 7, "drain"], [15, 7, "papers"], [36, 7, "papers"], [4, 23, "papers"], [14, 23, "papers"], [19, 24, "papers"],
+    [28, 25, "drain"], [33, 26, "stain_water"], [9, 12, "hazard_top"], [10, 12, "hazard_top"]
+  ],
+  "ducts": [],
+  "props": [
+    ["uplink", 20.4, 16.1, {"id": "uplink"}], ["specimen_tank", 2.4, 5.2], ["specimen_tank", 4.0, 5.2], ["chem_shelf", 6.0, 4.7], ["lab_bench", 3.4, 9.4],
+    ["analyzer", 14.2, 5.0], ["whiteboard", 11.4, 3.5, {"id": "board-laboratory", "label": "Quadro de fórmulas", "document": "lab-board"}],
+    ["lab_computer", 16.4, 5.0, {"id": "computer-laboratory", "label": "Relatório de ensaio", "document": "trial-report"}],
+    ["light_table", 10.6, 9.6, {"id": "compare-laboratory"}], ["records_desk", 14.8, 9.8, {"id": "audit-laboratory"}], ["specimen_tank", 17.4, 11.6],
+    ["monitor_wall", 22.0, 3.55],
+    ["camera_station", 21.4, 6.4, {"id": "camera-station", "label": "Central de câmeras", "views": "laboratory,office,archive,reception"}],
+    ["filing_cabinet", 27.8, 4.9, {"id": "search-security"}], ["records_desk", 21.6, 11.2, {"id": "audit-security"}], ["locker", 28.4, 11.6],
+    ["directory_banner", 20.9, 3.6], ["directory_screen", 35.0, 3.6], ["filing_cabinet", 32.4, 4.9, {"id": "search-office"}],
+    ["records_desk", 39.8, 6.2, {"id": "audit-office"}], ["chair_n", 40.6, 6.9], ["desk", 34.4, 9.2], ["chair_n", 35.1, 9.9], ["planter", 41.7, 11.6],
+    ["couch", 40.0, 10.4], ["rug", 34.0, 10.2], ["directory_banner", 38.2, 3.6], ["security_camera", 13.0, 13.85], ["beacon", 22.0, 13.75],
+    ["beacon", 35.0, 13.75], ["planter", 2.2, 17.6], ["bench", 13.6, 15.7],
+    ["notice_board", 28.4, 14.5, {"id": "notices-laboratory", "label": "Avisos internos", "document": "staff-notices"}], ["planter", 41.7, 17.6],
+    ["filing_cabinet", 2.6, 21.9, {"id": "search-archive-west"}], ["shelf", 9.0, 21.7], ["filing_cabinet", 12.6, 21.9, {"id": "search-archive-middle"}],
+    ["filing_cabinet", 21.6, 21.9, {"id": "search-archive-east"}], ["light_table", 10.6, 26.2, {"id": "compare-archive"}],
+    ["light_table", 16.0, 26.2, {"id": "compare-archive-east"}], ["shelf", 2.6, 27.4], ["shelf", 5.4, 27.4], ["crate", 21.8, 27.6], ["crate", 20.6, 27.7],
+    ["desk", 5.6, 24.6], ["ladder", 40.6, 22.6], ["analyzer", 26.6, 22.0], ["specimen_tank", 29.4, 22.2], ["specimen_tank", 31.0, 22.2],
+    ["light_table", 36.0, 22.8, {"id": "compare-reception"}], ["chem_shelf", 26.6, 27.4], ["crate_stack", 36.6, 27.6], ["gas_tank", 30.4, 27.6],
+    ["gas_tank", 31.6, 27.6]
+  ],
+  "areas": [],
+  "sounds": [
+    [4, 5, 120, "machine"], [16, 5, 120, "computers"], [24, 5, 120, "computers"], [29, 23, 120, "machine"], [12, 16, 130, "ventilation"]
+  ],
+  "lights": [
+    [3.8, 4.8, 130, "#55b88a", 0.9, "pulse"], [24, 4, 110, "#6fa8d8", 0.8, "steady"], [12, 8.8, 90, "#9fdcec", 0.8, "steady"],
+    [30.6, 22, 120, "#55b88a", 0.9, "pulse"], [37, 22, 80, "#9fdcec", 0.8, "steady"], [11.6, 25.6, 90, "#9fdcec", 0.8, "steady"],
+    [17, 25.6, 90, "#9fdcec", 0.8, "steady"], [21.2, 15.4, 95, "#55b88a", 1, "pulse"], [41, 5.4, 80, "#f0c27a", 0.9, "steady"],
+    [36.2, 3.6, 90, "#d94c4c", 0.7, "steady"], [41.4, 21.6, 110, "#bfe0ea", 0.8, "steady"], [6.2, 8.4, 175, "#d6e6ee", 0.85, "steady"],
+    [14.8, 8.4, 175, "#d6e6ee", 0.85, "steady"], [10.5, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [10.5, 8.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [25.5, 8.4, 175, "#a9c4dc", 0.72, "steady"],
+    [25.5, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"], [25.5, 8.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"],
+    [34.8, 8.4, 175, "#f0c27a", 0.72, "steady"], [40.2, 8.4, 175, "#f0c27a", 0.72, "steady"], [37.5, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [37.5, 8.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [5.4, 16.6, 150, "#d6e6ee", 0.7, "steady"], [12.2, 16.6, 150, "#d6e6ee", 0.7, "steady"],
+    [19.1, 16.6, 150, "#d6e6ee", 0.7, "steady"], [25.9, 16.6, 150, "#d6e6ee", 0.7, "steady"], [32.8, 16.6, 150, "#d6e6ee", 0.7, "steady"],
+    [39.6, 16.6, 150, "#d6e6ee", 0.7, "steady"], [22.5, 15.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [22.5, 16.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [5.7, 24.9, 175, "#c9b48a", 0.6, "steady"], [13.0, 24.9, 175, "#c9b48a", 0.6, "steady"],
+    [20.3, 24.9, 175, "#c9b48a", 0.6, "steady"], [13.0, 21.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [13.0, 24.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [30.2, 24.9, 175, "#d6e6ee", 0.75, "steady"], [38.8, 24.9, 175, "#d6e6ee", 0.75, "steady"],
+    [34.5, 21.3, 170, "#d94c4c", 0.95, "pulse", "emergency"], [34.5, 24.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"]
+  ]
+}

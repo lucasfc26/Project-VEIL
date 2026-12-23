@@ -1,0 +1,65 @@
+{
+  "rooms": [
+    {"id": "network", "label": "Controle de Rede", "area": [2, 4, 12, 8]}, {"id": "servers", "label": "Salão de Servidores", "area": [16, 4, 15, 25]},
+    {"id": "archive", "label": "Arquivo de Fitas", "area": [33, 4, 10, 10]}, {"id": "cooling", "label": "Refrigeração", "area": [2, 15, 12, 6]},
+    {"id": "entrance", "label": "Doca de Manutenção", "area": [2, 24, 12, 5]}, {"id": "technical", "label": "Corredor Técnico", "area": [33, 17, 10, 12]}
+  ],
+  "spawns": [
+    [5.0, 26.2], [6.4, 26.9], [7.8, 26.2], [9.2, 26.9], [7.0, 25.2]
+  ],
+  "wallDetails": [
+    [3, 2, "conduit"], [12, 2, "vent"], [19, 2, "pipes"], [20, 2, "pipes"], [24, 2, "conduit"], [33, 2, "vent"], [42, 2, "conduit"], [4, 13, "pipes"],
+    [5, 13, "pipes"], [12, 13, "vent"], [10, 22, "pipes"], [11, 22, "pipes"], [42, 15, "conduit"], [33, 15, "vent"]
+  ],
+  "platforms": [],
+  "decals": [
+    [20, 15, "cable_h"], [21, 15, "cable_h"], [25, 15, "cable_h"], [26, 15, "cable_h"], [23, 9, "cable_v"], [23, 10, "cable_v"], [23, 21, "cable_v"],
+    [23, 22, "cable_v"], [6, 18, "drain"], [9, 18, "stain_water"], [37, 11, "papers"], [5, 10, "papers"], [37, 24, "stain_oil"], [7, 12, "hazard_top"],
+    [8, 12, "hazard_top"], [37, 14, "hazard_top"], [38, 14, "hazard_top"]
+  ],
+  "ducts": [
+    [16, 17, 15], [33, 22, 10]
+  ],
+  "props": [
+    ["uplink", 22.6, 15.6, {"id": "uplink"}], ["cipher_terminal", 3.0, 5.2, {"id": "cipher-network-west"}],
+    ["cipher_terminal", 6.4, 5.2, {"id": "cipher-network-east"}], ["directory_screen", 9.2, 3.6], ["desk", 8.8, 8.8], ["chair_n", 9.5, 9.5],
+    ["planter", 12.6, 11.6], ["server_rack", 2.1, 11.4], ["directory_banner", 4.6, 3.6], ["server_rack", 16.6, 8.6], ["server_rack", 17.7, 8.6],
+    ["server_rack", 18.8, 8.6], ["server_rack", 19.9, 8.6], ["server_rack", 25.0, 8.6], ["server_rack", 26.1, 8.6], ["server_rack", 27.2, 8.6],
+    ["server_rack", 28.3, 8.6], ["server_rack", 16.6, 13.0], ["server_rack", 17.7, 13.0], ["server_rack", 18.8, 13.0], ["server_rack", 19.9, 13.0],
+    ["server_rack", 25.0, 13.0], ["server_rack", 26.1, 13.0], ["server_rack", 27.2, 13.0], ["server_rack", 28.3, 13.0], ["server_rack", 17.7, 20.8],
+    ["server_rack", 18.8, 20.8], ["server_rack", 19.9, 20.8], ["server_rack", 25.0, 20.8], ["server_rack", 26.1, 20.8], ["server_rack", 27.2, 20.8],
+    ["server_rack", 17.7, 25.2], ["server_rack", 18.8, 25.2], ["server_rack", 19.9, 25.2], ["server_rack", 25.0, 25.2], ["server_rack", 26.1, 25.2],
+    ["server_rack", 27.2, 25.2], ["fuse_panel", 17.0, 3.55, {"id": "circuit-servers-west"}], ["cipher_terminal", 22.9, 4.9, {"id": "cipher-servers"}],
+    ["fuse_panel", 28.6, 3.55, {"id": "circuit-servers-east"}], ["security_camera", 21.0, 2.85], ["beacon", 26.0, 2.5],
+    ["tape_library", 34.0, 4.6, {"id": "sequence-archive-west"}], ["tape_library", 37.2, 4.6, {"id": "sequence-archive-middle"}],
+    ["tape_library", 40.4, 4.6, {"id": "sequence-archive-east"}], ["shelf", 33.6, 9.6], ["shelf", 38.8, 9.6], ["crate", 41.7, 13.4],
+    ["directory_banner", 35.9, 3.6], ["cooling_unit", 2.4, 15.9], ["cooling_unit", 4.6, 15.9], ["cooling_unit", 11.0, 15.9], ["cooling_unit", 2.4, 20.4],
+    ["cooling_unit", 10.4, 20.4], ["fuse_panel", 9.2, 14.55, {"id": "circuit-cooling"}], ["beacon", 6.6, 13.9], ["ladder", 2.6, 25.6],
+    ["crate_stack", 11.4, 28.4], ["crate", 2.2, 28.6], ["cable_spool", 5.2, 28.5], ["locker", 11.0, 24.6], ["security_camera", 9.6, 22.85],
+    ["fuse_panel", 34.4, 16.55, {"id": "circuit-technical"}], ["tape_library", 41.0, 17.7, {"id": "sequence-technical"}],
+    ["cipher_terminal", 41.2, 24.6, {"id": "cipher-technical"}], ["server_rack", 33.4, 28.4], ["server_rack", 34.5, 28.4], ["cooling_unit", 37.6, 28.2],
+    ["crate", 41.6, 28.6], ["beacon", 40.0, 15.9], ["security_camera", 36.0, 15.85]
+  ],
+  "areas": [],
+  "sounds": [
+    [18, 8, 150, "computers"], [27, 8, 150, "computers"], [19, 22, 150, "computers"], [27, 22, 150, "computers"], [5, 17, 150, "ventilation"],
+    [11, 18, 150, "ventilation"], [38, 6, 120, "computers"]
+  ],
+  "lights": [
+    [3.6, 4.4, 70, "#d94c4c", 0.7, "pulse"], [7.0, 4.4, 70, "#d94c4c", 0.7, "pulse"], [10.4, 3.6, 90, "#d94c4c", 0.7, "steady"],
+    [18.4, 7.6, 110, "#55b88a", 0.6, "pulse"], [27, 7.6, 110, "#55b88a", 0.6, "pulse"], [18.4, 12, 110, "#5fb8d8", 0.7, "steady"],
+    [27, 12, 110, "#5fb8d8", 0.7, "steady"], [19, 20, 110, "#5fb8d8", 0.7, "steady"], [26.4, 20, 110, "#5fb8d8", 0.7, "steady"],
+    [19, 24.4, 110, "#55b88a", 0.6, "pulse"], [26.4, 24.4, 110, "#55b88a", 0.6, "pulse"], [23.4, 14.9, 95, "#55b88a", 1, "pulse"],
+    [23.5, 4.2, 70, "#d94c4c", 0.7, "pulse"], [36, 4.4, 110, "#68b3c4", 0.7, "steady"], [40.6, 4.4, 90, "#68b3c4", 0.7, "steady"],
+    [41.8, 23.8, 70, "#d94c4c", 0.7, "pulse"], [3.3, 24.4, 110, "#bfe0ea", 0.8, "steady"], [5.0, 8.4, 175, "#9fc6e8", 0.72, "steady"],
+    [11.0, 8.4, 175, "#9fc6e8", 0.72, "steady"], [8.0, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [8.0, 8.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [19.8, 17.8, 175, "#8fb8e0", 0.6, "steady"], [27.2, 17.8, 175, "#8fb8e0", 0.6, "steady"],
+    [23.5, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"], [23.5, 16.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"],
+    [38.0, 9.5, 175, "#9fc6e8", 0.72, "steady"], [38.0, 4.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [38.0, 9.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [5.0, 18.3, 175, "#a9c4dc", 0.6, "steady"], [11.0, 18.3, 175, "#a9c4dc", 0.6, "steady"],
+    [8.0, 15.3, 170, "#d94c4c", 0.95, "pulse", "emergency"], [8.0, 18.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"],
+    [5.0, 26.8, 150, "#a9c4dc", 0.72, "steady"], [11.0, 26.8, 150, "#a9c4dc", 0.72, "steady"], [8.0, 24.3, 170, "#d94c4c", 0.95, "pulse", "emergency"],
+    [8.0, 26.5, 200, "#d7a65b", 0.6, "steady", "auxiliary"], [38.0, 23.6, 175, "#a9c4dc", 0.6, "flicker"],
+    [38.0, 17.3, 170, "#d94c4c", 0.95, "pulse", "emergency"], [38.0, 23.0, 200, "#d7a65b", 0.6, "steady", "auxiliary"]
+  ]
+}

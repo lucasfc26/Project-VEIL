@@ -1,0 +1,258 @@
+// Fonte única da estrutura do banco. Descrição e decisões em docs/DATABASE_SCHEMA.md.
+// Partidas só chegam aqui depois de encerradas: nada em andamento é consultável pelo banco.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  runtime             = "nodejs"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Os valores são os mesmos usados pelo jogo, para não haver tradução entre os dois.
+enum Faction {
+  resistance
+  infiltrator
+}
+
+enum EndReason {
+  missions
+  rejections
+}
+
+enum MissionActionKind {
+  success
+  sabotage
+}
+
+enum EventVisibility {
+  public
+  internal
+}
+
+/// Só autenticação. Nada daqui aparece para outros jogadores.
+model User {
+  id           String         @id @default(uuid(7)) @db.Uuid
+  /// Sempre em minúsculas.
+  email        String         @unique
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  profile      PlayerProfile?
+  sessions     AuthSession[]
+}
+
+/// Guarda o resumo do token, nunca o token: uma cópia do banco não abre a conta de ninguém.
+model AuthSession {
+  tokenHash String   @id
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PlayerProfile {
+  id           String              @id @default(uuid(7)) @db.Uuid
+  userId       String              @unique @db.Uuid
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName  String
+  appearance   Json
+  title        String?
+  /// O nível é calculado daqui por `levelOf`, em game-rules.
+  xp           Int                 @default(0)
+  cosmetics    PlayerCosmetic[]
+  achievements PlayerAchievement[]
+  matches      MatchPlayer[]
+}
+
+/// Espelho do catálogo de game-config com o que precisa ser conquistado. Itens livres não entram.
+model CosmeticItem {
+  id             String           @id @default(uuid(7)) @db.Uuid
+  slot           String
+  key            String
+  unlockLevel    Int?
+  achievementKey String?
+  owners         PlayerCosmetic[]
+
+  @@unique([slot, key])
+}
+
+model PlayerCosmetic {
+  profileId  String        @db.Uuid
+  itemId     String        @db.Uuid
+  acquiredAt DateTime      @default(now())
+  profile    PlayerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  item       CosmeticItem  @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([profileId, itemId])
+}
+
+model Achievement {
+  key      String              @id
+  xpReward Int
+  players  PlayerAchievement[]
+}
+
+model PlayerAchievement {
+  profileId      String        @db.Uuid
+  achievementKey String
+  unlockedAt     DateTime      @default(now())
+  profile        PlayerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  achievement    Achievement   @relation(fields: [achievementKey], references: [key], onDelete: Cascade)
+
+  @@id([profileId, achievementKey])
+}
+
+/// Sala que recebeu ao menos uma partida. O código volta a ser usado depois que ela fecha.
+model GameRoom {
+  id        String    @id @db.Uuid
+  code      String
+  createdAt DateTime
+  closedAt  DateTime?
+  matches   Match[]
+}
+
+model Match {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  roomId      String        @db.Uuid
+  room        GameRoom      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  settings    Json
+  playerCount Int
+  winner      Faction
+  endReason   EndReason
+  startedAt   DateTime
+  endedAt     DateTime
+  players     MatchPlayer[]
+  missions    Mission[]
+  events      MatchEvent[]
+
+  @@index([roomId])
+  @@index([endedAt])
+}
+
+model MatchPlayer {
+  matchId        String          @db.Uuid
+  /// Número do jogador dentro da partida.
+  seat           Int
+  match          Match           @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  /// Nulo para visitantes e para contas excluídas.
+  profileId      String?         @db.Uuid
+  profile        PlayerProfile?  @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  name           String
+  faction        Faction
+  won            Boolean
+  /// Saiu pelo menu, ou estava ausente quando a partida acabou.
+  abandoned      Boolean
+  missionsJoined Int
+  tasksDone      Int
+  xpGained       Int             @default(0)
+  votes          Vote[]
+  actions        MissionAction[]
+
+  @@id([matchId, seat])
+  @@index([profileId, matchId(sort: Desc)])
+}
+
+model Mission {
+  id              String          @id @default(uuid(7)) @db.Uuid
+  matchId         String          @db.Uuid
+  match           Match           @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  number          Int
+  operation       String
+  teamSize        Int
+  sabotagesToFail Int
+  result          MissionResult?
+  ballots         Ballot[]
+  actions         MissionAction[]
+
+  @@unique([matchId, number])
+}
+
+/// O que a mesa viu. Quem fez o quê fica em MissionAction.
+model MissionResult {
+  missionId     String  @id @db.Uuid
+  mission       Mission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  success       Boolean
+  sabotageCount Int
+  methods       Int[]
+  tasksDone     Int
+  tasksTotal    Int
+}
+
+/// SECRETO, mesmo com a partida encerrada: nenhuma resposta da API lê esta tabela.
+model MissionAction {
+  missionId String            @db.Uuid
+  matchId   String            @db.Uuid
+  seat      Int
+  mission   Mission           @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  player    MatchPlayer       @relation(fields: [matchId, seat], references: [matchId, seat], onDelete: Cascade)
+  action    MissionActionKind
+  method    Int?
+
+  @@id([missionId, seat])
+  @@index([matchId, seat])
+}
+
+/// Uma equipe proposta e votada.
+model Ballot {
+  id         String  @id @default(uuid(7)) @db.Uuid
+  missionId  String  @db.Uuid
+  mission    Mission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  attempt    Int
+  leaderSeat Int
+  team       Int[]
+  approved   Boolean
+  votes      Vote[]
+
+  @@unique([missionId, attempt])
+}
+
+model Vote {
+  ballotId String      @db.Uuid
+  matchId  String      @db.Uuid
+  seat     Int
+  ballot   Ballot      @relation(fields: [ballotId], references: [id], onDelete: Cascade)
+  player   MatchPlayer @relation(fields: [matchId, seat], references: [matchId, seat], onDelete: Cascade)
+  /// Nulo indica abstenção.
+  approve  Boolean?
+
+  @@id([ballotId, seat])
+  @@index([matchId, seat])
+}
+
+/// Diário da partida: fases, quedas e tarefas, com o tempo desde o início. Nunca guarda posições.
+model MatchEvent {
+  matchId    String          @db.Uuid
+  sequence   Int
+  match      Match           @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  atMs       Int
+  type       String
+  payload    Json
+  visibility EventVisibility
+
+  @@id([matchId, sequence])
+}
+
+/// Denúncia feita dentro de uma sala, com as últimas mensagens que o denunciante podia ler.
+model PlayerReport {
+  id                String   @id @default(uuid(7)) @db.Uuid
+  createdAt         DateTime @default(now())
+  roomCode          String
+  reason            String
+  reporterProfileId String?  @db.Uuid
+  reporterName      String
+  reportedProfileId String?  @db.Uuid
+  reportedName      String
+  messages          Json
+  /// Quando alguém leu e resolveu; nulo enquanto espera.
+  reviewedAt        DateTime?
+
+  @@index([reportedProfileId])
+  @@index([createdAt])
+}

@@ -1,0 +1,25 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+
+# Dependências autorizadas a rodar scripts de instalação.
+allowBuilds:
+  esbuild: true
+  prisma: true
+  "@prisma/engines": true
+
+catalog:
+  "@types/node": ^24.0.0
+  tsx: ^4.23.16
+  typescript: ^5.9.3
+  vitest: ^5.1.2
+  zod: ^4.6.7
+
+# Recusa versões publicadas há menos de um dia em vez de abrir exceções automáticas.
+minimumReleaseAgeStrict: true
+
+# Correções de segurança que o Prisma 7.10.1 ainda não adotou. Retire quando `pnpm audit` passar sem elas.
+overrides:
+  "effect@<3.22.1": 3.22.6
+  "mysql2@<3.24.7": 3.27.0
