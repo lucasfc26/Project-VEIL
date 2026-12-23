@@ -12,14 +12,14 @@ Atualizado em 23/12/2026.
 | 4. Base interativa | Concluída |
 | 5. Missões | Concluída |
 | 6. Produto | Concluída |
-| 7. Lançamento | **Falta publicar**: depende de servidor, domínio e repositório |
+| 7. Lançamento | **Falta publicar**: depende de servidor, domínio e repositório no GitHub |
 
 ## Etapa 0: Planejamento
 
 - [x] Monorepo com pnpm e Turborepo, TypeScript estrito, lint, testes
 - [x] Contratos de rede, de spritesheet e de mapa
 - [x] Documentação e convenções
-- [ ] Executar o CI: o workflow existe, mas nunca rodou, porque o projeto ainda não tem repositório Git
+- [ ] Executar o CI: o workflow existe, mas nunca rodou, porque o repositório ainda é só local
 
 ## Etapa 1: Protótipo visual
 
@@ -113,7 +113,7 @@ contas externas ou de pessoas jogando.
 - [x] Dependências sem vulnerabilidade conhecida (`pnpm audit`)
 - [x] [Guia de operação](OPERATIONS.md)
 - [ ] Publicar na VPS, com domínio, e emitir o certificado do Let's Encrypt: nunca feito
-- [ ] Rodar os workflows do GitHub: nunca rodaram, porque o projeto ainda não tem repositório
+- [ ] Rodar os workflows do GitHub: nunca rodaram, porque o repositório ainda é só local
 - [ ] Medir a capacidade na VPS escolhida
 - [ ] Balancear com pessoas jogando. Entre bots, que não conversam, a Resistência vence de 20% a 36% das partidas,
       conforme o tamanho da mesa; isso só mostra que nenhum lado vence sempre
